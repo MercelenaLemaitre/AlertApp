@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:audioplayers/audioplayers.dart';
 
@@ -30,14 +29,11 @@ class MyApp extends StatelessWidget {
         //
         // This works for code too, not just values: Most code changes can be
         // tested with just a hot reload.
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
       home: const MyHomePage(title: 'Flutter Demo Home Page'),
     );
   }
 }
-
-
 
 class MyHomePage extends StatefulWidget {
   final String title;
@@ -52,10 +48,10 @@ class _MyHomePageState extends State<MyHomePage> {
 
   // Lista de sonidos de emergencia (debes agregar los archivos en assets/audio/)
   final List<Map<String, String>> emergencySounds = [
-    {'label': 'Alerta General', 'file': 'alerta_general.mp3'},
-    {'label': 'Emergencia Médica', 'file': 'emergencia_medica.mp3'},
-    {'label': 'Incendio', 'file': 'incendio.mp3'},
-    {'label': 'Caída', 'file': 'caida.mp3'},
+    {'label': '⏰ Despertador', 'file': 'alert-sound-one.mp3'},
+    {'label': '🚿 Hora Baño', 'file': 'alert-sound-two.mp3'},
+    {'label': '🍽 Hora De La Cena', 'file': 'alert-sound-three.mp3'},
+    {'label': '💊 Medicamentos', 'file': 'alert-sound-four.mp3'},
   ];
 
   void _playSound(String fileName) async {
@@ -66,33 +62,51 @@ class _MyHomePageState extends State<MyHomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Color.fromARGB(255, 89, 255, 0),
       appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: Text('Alertas Sonoras'),
+        backgroundColor: Color.fromARGB(255, 0, 0, 0),
+        title: Text('Alertas Rutina'),
+        titleTextStyle: const TextStyle(
+          color: Colors.white,
+          fontSize: 28,
+          fontWeight: FontWeight.bold,
+        ),
       ),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             const Text(
-              'Presiona un botón de emergencia:',
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+              'Presiona Un Botón De Emergencia:',
+              style: TextStyle(color: Color.fromARGB(255, 0, 0, 0),
+              fontSize: 44, fontWeight: FontWeight.bold),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 32),
-            ...emergencySounds.map((sound) => Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8.0),
-                  child: ElevatedButton.icon(
-                    style: ElevatedButton.styleFrom(
-                      minimumSize: const Size(250, 60),
-                      textStyle: const TextStyle(fontSize: 20),
-                      backgroundColor: Colors.redAccent,
+            ...emergencySounds.map(
+              (sound) => Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8.0),
+                child: ElevatedButton.icon(
+                  style: ElevatedButton.styleFrom(
+                    minimumSize: const Size(250, 60),
+                    textStyle: const TextStyle(fontSize: 40),
+                    backgroundColor: const Color.fromARGB(255, 255, 0, 242),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
                     ),
-                    icon: const Icon(Icons.warning, size: 32),
-                    label: Text(sound['label']!),
-                    onPressed: () => _playSound(sound['file']!),
                   ),
-                )),
+                  label: Text(
+                    sound['label']!,
+                    style: const TextStyle(
+                      fontSize: 32,
+                      fontWeight: FontWeight.w600,
+                      color: Color.fromARGB(255, 0, 0, 0),
+                    ),
+                  ),
+                  onPressed: () => _playSound(sound['file']!),
+                ),
+              ),
+            ),
           ],
         ),
       ),
